@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Blog</title>
+  <link rel="stylesheet" href="/style2.css" />
+</head>
+<body>
+  <div class="blog-message-container">
+    <a href="/compose" class="compose-post-button">Compose New Post</a> <% if (posts.length === 0) { %>
+      <p id="ptag" class="blinking-text">No posts yet.</p>
+    <% } else { %>
+      <div class="blog-posts-grid"> <% posts.forEach(post => { %>
+          <!-- <div class="blog-post-card"> <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+            <p><%= post.content.substring(0, 100) %>...</p>
+            <div class="post-actions"> <a href="/edit/<%= post.id %>" class="edit-link">✏️ Edit</a>
+              <form action="/delete/<%= post.id %>" method="POST" style="display:inline;">
+                <button type="submit" class="delete-button">🗑️ Delete</button>
+              </form>
+            </div>
+          </div> -->
+          <div class="blog-post-card">
+  <h2>
+    <a href="/posts/<%= post.id %>"><%= post.title %></a>
+  </h2>
+
+  <!-- Scrollable content box -->
+  <div class="post-content">
+    <%= post.content %>
+  </div>
+
+  <div class="post-actions">
+    <a href="/edit/<%= post.id %>" class="edit-link">✏️ Edit</a>
+    <form action="/delete/<%= post.id %>" method="POST" style="display:inline;">
+      <button type="submit" class="delete-button">🗑️ Delete</button>
+    </form>
+  </div>
+</div>
+
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

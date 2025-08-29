@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Post</title>
+  <link rel="stylesheet" href="/style.css"/> </head>
+<body class="compose-body"> <a href="/" class="home-arrow-button">
+    &#x2190;
+  </a>
+  <div class="compose-page-container">
+    <h1>Edit Post</h1>
+    <form action="/edit/<%= post.id %>" method="POST" class="compose-form"> <input type="text" name="title" value="<%= post.title %>" required id="in"> <br><br>
+      <textarea name="content" rows="10" required id="inp" class="form-input"><%= post.content %></textarea> <br><br>
+      <button type="submit" class="publish-button">Update</button> </form>
+  </div>
+</body>
+</html>
